@@ -15,5 +15,5 @@ public class ClientEntity {
     private Long id;
     private String name;
     private String city;
-    private String pais;
+    private String country;
 }
