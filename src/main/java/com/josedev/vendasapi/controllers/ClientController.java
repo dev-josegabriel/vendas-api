@@ -5,6 +5,8 @@ import com.josedev.vendasapi.services.ClientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,9 +31,27 @@ public class ClientController {
     }
 
     @GetMapping
-    @ResponseStatus(HttpStatus.OK)
     @Operation(description = "List All Clients")
     public ResponseEntity<List<ClientEntity>> findAll() {
         return ResponseEntity.ok(clientService.findAll());
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<ClientEntity>> findByName(@RequestParam(name = "name") String name) {
+        return ResponseEntity.ok(clientService.findByName(name));
+    }
+
+    @GetMapping("/page")
+    public ResponseEntity<Page<ClientEntity>> findByNamePage(@RequestParam(name = "name") String name, Pageable pageable) {
+        return ResponseEntity.ok(clientService.findByPage(name, pageable));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(description = "Delete a Client by ID")
+    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
+        clientService.deleteById(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
 }
