@@ -46,12 +46,28 @@ public class ClientController {
         return ResponseEntity.ok(clientService.findByPage(name, pageable));
     }
 
+    @GetMapping("/{id}")
+    @Operation(description = "Find a Client by ID")
+    public ResponseEntity<ClientEntity> findById(@PathVariable Long id) {
+        ClientEntity client = clientService.findById(id);
+        return client != null ?
+                ResponseEntity.ok().body(client) : ResponseEntity.notFound().build();
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(description = "Delete a Client by ID")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         clientService.deleteById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @PutMapping("/{id}")
+    @Operation(description = "Update a Client by ID")
+    public ResponseEntity<ClientEntity> update(@PathVariable Long id, @RequestBody ClientEntity client) {
+        ClientEntity clientUpdated = clientService.update(id, client);
+        return clientUpdated != null ?
+                ResponseEntity.ok().body(clientUpdated) : ResponseEntity.notFound().build();
     }
 
 }
